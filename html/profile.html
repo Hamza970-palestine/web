@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - WebPolognia</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="js/auth.js"></script>
+    <script>
+        // GUARD: User must be logged in
+        AuthService.requireAuth();
+    </script>
+    <style>
+        .profile-card {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .profile-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .danger-zone {
+            margin-top: 2rem;
+            border-top: 2px solid #dc3545;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <div class="profile-card">
+            <h1>My Profile</h1>
+            <div class="profile-row">
+                <span class="profile-label">Nickname:</span>
+                <span id="p-nickname">Loading...</span>
+            </div>
+            <div class="profile-row">
+                <span class="profile-label">Email:</span>
+                <span id="p-email">Loading...</span>
+            </div>
+            <div class="profile-row">
+                <span class="profile-label">Role:</span>
+                <span id="p-role">Loading...</span>
+            </div>
+
+            <div class="danger-zone">
+                <button onclick="AuthService.logout()" class="btn-auth" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch('header.html').then(r => r.text()).then(h => {
+            document.getElementById('header-placeholder').innerHTML = h;
+            setTimeout(() => AuthService.updateHeader(), 100);
+        });
+        fetch('footer.html').then(r => r.text()).then(f => document.getElementById('footer-placeholder').innerHTML = f);
+
+        // Load data
+        const user = AuthService.getUser();
+        if (user) {
+            document.getElementById('p-nickname').innerText = user.nickname;
+            document.getElementById('p-email').innerText = user.email;
+            document.getElementById('p-role').innerText = user.role;
+        }
+    </script>
+</body>
+
+</html>

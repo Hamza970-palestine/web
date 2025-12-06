@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - WebPolognia</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="js/auth.js"></script>
+    <script>
+        // GUARD: Immediately check if user is admin
+        AuthService.requireAdmin();
+    </script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <h1>Admin Dashboard</h1>
+
+        <section class="admin-section">
+            <h2>User Management</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nickname</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="user-list">
+                    <!-- Loaded dynamically -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Product Management would go here -->
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch('header.html').then(r => r.text()).then(h => {
+            document.getElementById('header-placeholder').innerHTML = h;
+            setTimeout(() => AuthService.updateHeader(), 100);
+        });
+        fetch('footer.html').then(r => r.text()).then(f => document.getElementById('footer-placeholder').innerHTML = f);
+
+
+        async function loadUsers() {
+
+
+            const currentUser = AuthService.getUser();
+            const tbody = document.getElementById('user-list');
+
+            tbody.innerHTML = `
+                <tr>
+                    <td>${currentUser.id || '?'}</td>
+                    <td>${currentUser.nickname}</td>
+                    <td>${currentUser.email}</td>
+                    <td>${currentUser.role}</td>
+                    <td><button disabled>Current User</button></td>
+                </tr>
+            `;
+        }
+
+        loadUsers();
+    </script>
+
+
+</body>
+
+</html>

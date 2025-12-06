@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - WebPolognia</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="js/auth.js"></script>
+    <script>
+        // GUARD: User must be logged in to access cart
+        AuthService.requireAuth();
+    </script>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <h1>My Shopping Cart</h1>
+        <!-- Cart content will come later with API, for now just securing the view -->
+        <p>This page is protected. Only logged in users can see this.</p>
+
+        <div id="cart-items">
+            <!-- Dynamic items would go here -->
+            <p style="text-align:center; color: #888;">Your cart is empty (Placeholder)</p>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        fetch('header.html').then(r => r.text()).then(h => {
+            document.getElementById('header-placeholder').innerHTML = h;
+            setTimeout(() => AuthService.updateHeader(), 100);
+        });
+        fetch('footer.html').then(r => r.text()).then(f => document.getElementById('footer-placeholder').innerHTML = f);
+    </script>
+</body>
+
+</html>
